@@ -1,0 +1,123 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #2563eb;
+  color: white;
+}
+
+.header__brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.header__nav {
+  display: flex;
+  gap: 1.5rem;
+  font-weight: 600;
+}
+
+.search-bar {
+  padding: 1rem 0;
+}
+
+.search-bar__input {
+  width: 100%;
+  max-width: 480px;
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.home {
+  padding: 2rem;
+}
+
+.home__placeholder {
+  margin-top: 1rem;
+  color: #666;
+}
+
+.not-found {
+  padding: 2rem;
+  text-align: center;
+}
+
+.not-found h2 {
+  margin-bottom: 1rem;
+}
+
+.not-found p {
+  margin-bottom: 1rem;
+}
+/* Country Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(240px, 1fr)
+  );
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Country Card */
+.card {
+  display: block;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 14px
+    rgba(0, 0, 0, 0.15);
+}
+
+/* Flag Image */
+.card__flag {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+/* Card Body */
+.card__body {
+  padding: 16px;
+}
+
+.card__name {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.card__body p {
+  font-size: 0.95rem;
+  color: #666;
+  margin: 6px 0;
+}
+
+.card__body p span {
+  font-weight: 600;
+  color: #333;
+}
+
+/* Status Text */
+.home__status {
+  padding: 20px;
+  color: #666;
+}
+
+.home__status--error {
+  color: red;
+}
