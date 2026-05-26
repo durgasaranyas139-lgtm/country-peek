@@ -6,15 +6,25 @@ function Header() {
 
   return (
     <header className="header">
-      <h1>CountryPeek</h1>
+      <h1 className="header__logo">
+        <Link to="/">CountryPeek</Link>
+      </h1>
 
       <nav className="header__nav">
         <Link to="/">Home</Link>
-        <Link to="/favourites">Favourites</Link>
+
+        <Link to="/favourites">
+          Favourites
+        </Link>
 
         <button
           className="theme-toggle"
           onClick={toggleTheme}
+          aria-label={
+            theme === "light"
+              ? "Switch to dark mode"
+              : "Switch to light mode"
+          }
         >
           {theme === "light"
             ? "Dark Mode"

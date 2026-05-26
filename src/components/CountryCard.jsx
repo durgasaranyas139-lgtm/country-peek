@@ -2,23 +2,24 @@ import { Link } from "react-router-dom";
 import { useFavourites } from "../context/FavouritesContext";
 
 function CountryCard({ country }) {
+  const { favourites, dispatch } = useFavourites();
+
   const {
+    cca3,
     name,
     flags,
     population,
     region,
     capital,
-    cca3,
   } = country;
-
-  const { favourites, dispatch } = useFavourites();
 
   const isSaved = favourites.some(
     (fav) => fav.cca3 === cca3
   );
 
   function handleFavourite(e) {
-    e.preventDefault(); // stops Link navigation
+    e.preventDefault();
+    e.stopPropagation();
 
     if (isSaved) {
       dispatch({
@@ -37,7 +38,7 @@ function CountryCard({ country }) {
     <Link to={`/country/${cca3}`} className="card">
       <img
         src={flags?.svg}
-        alt={`${name?.common} flag`}
+        alt={`Flag of ${name?.common}`}
         className="card__flag"
       />
 
@@ -47,24 +48,24 @@ function CountryCard({ country }) {
         </h3>
 
         <p>
-          <span>Population:</span>{" "}
+          <strong>Population:</strong>{" "}
           {population?.toLocaleString()}
         </p>
 
         <p>
-          <span>Region:</span> {region}
+          <strong>Region:</strong> {region}
         </p>
 
         <p>
-          <span>Capital:</span>{" "}
+          <strong>Capital:</strong>{" "}
           {capital?.[0] ?? "N/A"}
         </p>
 
         <button
-          onClick={handleFavourite}
           className={`fav-btn ${
             isSaved ? "fav-btn--saved" : ""
           }`}
+          onClick={handleFavourite}
         >
           {isSaved ? "♥ Saved" : "♡ Save"}
         </button>

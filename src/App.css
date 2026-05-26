@@ -283,3 +283,48 @@
   color: crimson;
   font-weight: bold;
 }
+/* =========================
+   Responsive Design
+========================= */
+
+/* Header responsiveness */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .header__nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+}
+
+/* Cards grid responsiveness */
+@media (max-width: 500px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Country detail responsiveness */
+@media (max-width: 700px) {
+  .country-page__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .country-page__details {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Prevent long names breaking layout */
+.card__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
