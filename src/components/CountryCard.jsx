@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useFavourites } from "../context/FavouritesContext";
 
 function CountryCard({ country }) {
   const {
@@ -9,6 +10,28 @@ function CountryCard({ country }) {
     capital,
     cca3,
   } = country;
+
+  const { favourites, dispatch } = useFavourites();
+
+  const isSaved = favourites.some(
+    (fav) => fav.cca3 === cca3
+  );
+
+  function handleFavourite(e) {
+    e.preventDefault(); // stops Link navigation
+
+    if (isSaved) {
+      dispatch({
+        type: "REMOVE_FAVOURITE",
+        payload: cca3,
+      });
+    } else {
+      dispatch({
+        type: "ADD_FAVOURITE",
+        payload: country,
+      });
+    }
+  }
 
   return (
     <Link to={`/country/${cca3}`} className="card">
@@ -24,18 +47,27 @@ function CountryCard({ country }) {
         </h3>
 
         <p>
-          <strong>Population:</strong>{" "}
+          <span>Population:</span>{" "}
           {population?.toLocaleString()}
         </p>
 
         <p>
-          <strong>Region:</strong> {region}
+          <span>Region:</span> {region}
         </p>
 
         <p>
-          <strong>Capital:</strong>{" "}
+          <span>Capital:</span>{" "}
           {capital?.[0] ?? "N/A"}
         </p>
+
+        <button
+          onClick={handleFavourite}
+          className={`fav-btn ${
+            isSaved ? "fav-btn--saved" : ""
+          }`}
+        >
+          {isSaved ? "♥ Saved" : "♡ Save"}
+        </button>
       </div>
     </Link>
   );
